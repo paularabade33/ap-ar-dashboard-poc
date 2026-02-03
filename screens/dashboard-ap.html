@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AP Dashboard - NuvoOS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <h1>NuvoOS</h1>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="dashboard-ap.html" class="active">AP Dashboard</a>
+        <a href="dashboard-so.html">AR Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>AP Dashboard - Invoice Reconciliation</h2>
+        <p>View and manage invoice matching status. Click any invoice to view details and approve line items.</p>
+      </div>
+
+      <!-- Summary Cards - Clickable Filters -->
+      <div class="summary-cards">
+        <div class="summary-card" data-filter="all">
+          <div class="value" id="total-invoices">10</div>
+          <div class="label">Total Invoices</div>
+        </div>
+        <div class="summary-card approved" data-filter="approved">
+          <div class="value" id="approved-invoices">3</div>
+          <div class="label">Approved</div>
+        </div>
+        <div class="summary-card pending" data-filter="pending">
+          <div class="value" id="pending-invoices">6</div>
+          <div class="label">Pending Review</div>
+        </div>
+        <div class="summary-card rejected" data-filter="rejected">
+          <div class="value" id="rejected-invoices">1</div>
+          <div class="label">Rejected</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card mb-lg">
+        <div class="filters">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="status-filter">
+              <option value="all">All Statuses</option>
+              <option value="approved">Approved</option>
+              <option value="pending">Pending Review</option>
+              <option value="data_mismatch">Data Mismatch</option>
+              <option value="amount_mismatch">Amount Mismatch</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Subsidiary</label>
+            <select id="subsidiary-filter">
+              <option value="">All Subsidiaries</option>
+              <option value="Nuvocargo">Nuvocargo</option>
+              <option value="Merge">Merge</option>
+              <option value="Oncarriage">Oncarriage</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Carrier</label>
+            <select>
+              <option value="">All Carriers</option>
+              <option value="transmex">TransMex Logistics</option>
+              <option value="eagle">Eagle Freight Lines</option>
+              <option value="borderlink">BorderLink Transport</option>
+              <option value="pacific">Pacific Coast Carriers</option>
+              <option value="sierra">Sierra Nevada Trucking</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Delivered From</label>
+            <input type="date" id="date-from-filter" onchange="filterByDateRange()">
+          </div>
+          <div class="filter-group">
+            <label>Delivered To</label>
+            <input type="date" id="date-to-filter" onchange="filterByDateRange()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Invoice Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Invoices</h3>
+          <span style="color: var(--gray-500); font-size: var(--font-size-sm);">Click a row to expand and review</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>PO #</th>
+                <th>Carrier</th>
+                <th>Shipment #</th>
+                <th class="text-right">Invoice Total</th>
+                <th class="text-right">PO Total</th>
+                <th class="text-center">Days</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoice-table-body">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div style="margin-top: var(--spacing-lg); display: flex; gap: var(--spacing-lg); flex-wrap: wrap; font-size: var(--font-size-sm); color: var(--gray-600);">
+        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+          <span class="badge badge-matched">✓ Matched</span>
+          <span>All data verified and approved</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+          <span class="badge badge-mismatch">• Data Mismatch</span>
+          <span>Carrier, subsidiary, or SH# differs</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+          <span class="badge badge-mismatch">• Amount Mismatch</span>
+          <span>Invoice total differs from PO</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+          <span class="badge badge-rejected">✕ Rejected</span>
+          <span>Invoice was rejected</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div id="document-modal" class="modal-overlay">
+    <div class="modal" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3>Document Preview</h3>
+        <button class="modal-close" onclick="hideModal('document-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Content injected by JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="hideModal('document-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Invoice Modal -->
+  <div id="reject-invoice-modal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Reject Invoice</h3>
+        <button class="modal-close" onclick="hideModal('reject-invoice-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Rejection Reason *</label>
+          <select class="form-select" id="invoice-rejection-reason">
+            <option value="">Select a reason...</option>
+            <option value="Invalid carrier - not in approved list">Invalid carrier - not in approved list</option>
+            <option value="Incorrect subsidiary">Incorrect subsidiary</option>
+            <option value="Shipment number does not match">Shipment number does not match</option>
+            <option value="Duplicate invoice">Duplicate invoice</option>
+            <option value="Invoice amount exceeds contract rate">Invoice amount exceeds contract rate</option>
+            <option value="Missing required documentation">Missing required documentation</option>
+            <option value="Services not authorized">Services not authorized</option>
+            <option value="Incorrect billing period">Incorrect billing period</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="hideModal('reject-invoice-modal')">Cancel</button>
+        <button class="btn btn-danger" onclick="rejectInvoice()">Reject Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="../assets/sample-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initAPDashboard);
+  </script>
+</body>
+</html>

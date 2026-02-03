@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Dashboard - NuvoOS</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <h1>NuvoOS</h1>
+      <nav>
+        <a href="../index.html">Home</a>
+        <a href="dashboard-ap.html">AP Dashboard</a>
+        <a href="dashboard-so.html" class="active">AR Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>AR Dashboard - Accounts Receivable</h2>
+        <p>Review mirrored Sales Order line items. SOs are created when PO line items enter review. Edit amounts and approve for billing.</p>
+      </div>
+
+      <!-- Summary Cards - Clickable Filters -->
+      <div class="summary-cards">
+        <div class="summary-card" data-filter="all">
+          <div class="value" id="total-sos">11</div>
+          <div class="label">Total SOs</div>
+        </div>
+        <div class="summary-card review" data-filter="line_item_review">
+          <div class="value" id="line-item-review-sos">5</div>
+          <div class="label">Line Item Review</div>
+        </div>
+        <div class="summary-card pending-requirements" data-filter="pending_requirements">
+          <div class="value" id="pending-requirements-sos">3</div>
+          <div class="label">Pending Requirements</div>
+        </div>
+        <div class="summary-card approved" data-filter="approved">
+          <div class="value" id="approved-sos">3</div>
+          <div class="label">Approved</div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card mb-lg">
+        <div class="filters">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="so-status-filter" onchange="filterSOByStatus(this.value)">
+              <option value="all">All Statuses</option>
+              <option value="line_item_review">Line Item Review</option>
+              <option value="pending_requirements">Pending Requirements</option>
+              <option value="approved">Approved</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Shipper</label>
+            <select>
+              <option value="">All Shippers</option>
+              <option value="acme">Acme Manufacturing Inc</option>
+              <option value="globaltech">GlobalTech Industries</option>
+              <option value="sunrise">Sunrise Foods Co</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Delivered From</label>
+            <input type="date" id="so-date-from-filter" onchange="filterSOByDateRange()">
+          </div>
+          <div class="filter-group">
+            <label>Delivered To</label>
+            <input type="date" id="so-date-to-filter" onchange="filterSOByDateRange()">
+          </div>
+        </div>
+      </div>
+
+      <!-- SO Table -->
+      <div class="card">
+        <div class="card-header">
+          <h3>Sales Orders</h3>
+          <span style="color: var(--gray-500); font-size: var(--font-size-sm);">Click a row to expand and review line items</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>SO #</th>
+                <th>Shipment</th>
+                <th>Shipper</th>
+                <th class="text-right">Total</th>
+                <th class="text-center">Days</th>
+                <th>Status</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="so-table-body">
+              <!-- Populated by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Info Box -->
+      <div style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background: var(--gray-50); border-radius: var(--radius-md); border: 1px solid var(--gray-200);">
+        <h4 style="font-size: var(--font-size-sm); margin-bottom: var(--spacing-sm); color: var(--gray-700);">How SO Approval Works</h4>
+        <ul style="font-size: var(--font-size-sm); color: var(--gray-600); margin-left: var(--spacing-lg); line-height: 1.8;">
+          <li><strong>PO Line Items Under Review</strong> → Line items are automatically mirrored to the corresponding SO</li>
+          <li><strong>SO Amount</strong> → Pre-populated with a 20% markup (click to edit)</li>
+          <li><strong>Auto-Approval</strong> → SO auto-approves when: all line items approved, verified POD, customer reference #, and delivered 6+ days ago</li>
+          <li><strong>Delete</strong> → Remove individual line items that shouldn't be billed</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div id="document-modal" class="modal-overlay">
+    <div class="modal" style="max-width: 700px;">
+      <div class="modal-header">
+        <h3>Document Preview</h3>
+        <button class="modal-close" onclick="hideModal('document-modal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Content injected by JavaScript -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="hideModal('document-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="../assets/sample-data.js"></script>
+  <script src="../js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', initSODashboard);
+  </script>
+</body>
+</html>

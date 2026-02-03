@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accounts Payable POC - NuvoOS</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="main-header">
+      <h1>NuvoOS</h1>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="screens/dashboard-ap.html">AP Dashboard</a>
+        <a href="screens/dashboard-so.html">AR Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <div class="index-hero">
+        <h1>Accounts Payable Line Item Approval Flow</h1>
+        <p>Interactive prototype demonstrating the new accounts payable flow with invoice reconciliation, line item approval, and SO mirroring.</p>
+      </div>
+
+      <div class="screen-cards">
+        <a href="screens/dashboard-ap.html" class="screen-card">
+          <div class="screen-number">1</div>
+          <h3>AP Dashboard</h3>
+          <p>Invoice reconciliation hub. View all invoices, filter by status, and review line items for matched, mismatched, and rejected invoices.</p>
+        </a>
+
+        <a href="screens/dashboard-so.html" class="screen-card">
+          <div class="screen-number">2</div>
+          <h3>AR Dashboard</h3>
+          <p>Accounts Receivable review for Customer Ops. Review mirrored line items (created when PO items enter review), edit amounts, and approve for billing.</p>
+        </a>
+      </div>
+
+      <div style="margin-top: var(--spacing-2xl); text-align: center;">
+        <h3 style="margin-bottom: var(--spacing-md); color: var(--gray-700);">Flow Overview</h3>
+        <div class="card" style="max-width: 900px; margin: 0 auto; padding: var(--spacing-lg);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--spacing-md);">
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+              <div style="background: var(--nuvo-green); color: white; padding: var(--spacing-sm); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm);">Invoice Received</div>
+            </div>
+            <div style="color: var(--gray-400);">→</div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+              <div style="background: var(--nuvo-blue); color: white; padding: var(--spacing-sm); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm);">Auto-Match</div>
+            </div>
+            <div style="color: var(--gray-400);">→</div>
+            <div style="text-align: center; flex: 1; min-width: 180px;">
+              <div style="background: var(--status-review-bg); color: var(--status-review); padding: var(--spacing-sm); border-radius: var(--radius-md); margin-bottom: var(--spacing-xs);">PO Line Items Review</div>
+              <div style="font-size: 10px; color: var(--gray-500);">SO mirrored here ↓</div>
+            </div>
+            <div style="color: var(--gray-400);">→</div>
+            <div style="text-align: center; flex: 1; min-width: 120px;">
+              <div style="background: var(--status-approved); color: white; padding: var(--spacing-sm); border-radius: var(--radius-md);">PO Approved</div>
+            </div>
+          </div>
+          <div style="display: flex; justify-content: center; margin-top: var(--spacing-md); padding-top: var(--spacing-md); border-top: 1px dashed var(--gray-300);">
+            <div style="display: flex; align-items: center; gap: var(--spacing-md);">
+              <div style="text-align: center; min-width: 120px;">
+                <div style="background: var(--nuvo-blue); color: white; padding: var(--spacing-sm); border-radius: var(--radius-md);">SO Mirrored</div>
+              </div>
+              <div style="color: var(--gray-400);">→</div>
+              <div style="text-align: center; min-width: 120px;">
+                <div style="background: var(--status-review-bg); color: var(--status-review); padding: var(--spacing-sm); border-radius: var(--radius-md);">SO Review</div>
+              </div>
+              <div style="color: var(--gray-400);">→</div>
+              <div style="text-align: center; min-width: 120px;">
+                <div style="background: var(--status-approved); color: white; padding: var(--spacing-sm); border-radius: var(--radius-md);">SO Approved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--spacing-xl); text-align: center; color: var(--gray-500); font-size: var(--font-size-sm);">
+        <p>POC built following NuvoOS design patterns</p>
+        <p style="margin-top: var(--spacing-xs);">Subsidiaries: Nuvocargo • Merge • Oncarriage</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
